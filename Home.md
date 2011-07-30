@@ -17,7 +17,9 @@ Quelques explication sur certains aspects de TacOS, à compléter:
 ###Fonctionnalités kernel
 
 [[Modules]]
+
 [[Appels système]]
+
 [[Processus]] (TODO)
  
 ###Drivers
