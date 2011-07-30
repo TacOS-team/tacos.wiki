@@ -8,8 +8,6 @@ TacOS est un système d'exploitation conçu pour architecture Intel x86. Ce proj
 
 "Wiki utilisé lors de nos premières recherches":http://www.etud.insa-toulouse.fr/~projet_tut_OS/
 
-Description de TacOS et des objectifs pour le projet tutoré de 2010/2011: [[Ptut_2010_2011]]
-
 ##Documentation
 
 Quelques explication sur certains aspects de TacOS, à compléter:
