@@ -38,7 +38,7 @@ Pour entrer dans les détails de l'exportation de ces information, le principe e
 
 ###Compilation du module
 
-Un module est un simple fichier objet. Cela signifie qu'il n'a pas à être linké avec les fonction du noyau qu'il utilise, car cela est fait automatiquement par le noyau au chargement du module. Ainsi, un simple gcc mon_module.c -o mon_module.o suffit à la compilation du module.
+Un module est un simple fichier objet. Cela signifie qu'il n'a pas à être linké avec les fonction du noyau qu'il utilise, car cela est fait automatiquement par le noyau au chargement du module. Ainsi, un simple gcc -c mon_module.c -o mon_module.o suffit à la compilation du module.
 
 ##Fonctionnement des modules dans TacOS
 
