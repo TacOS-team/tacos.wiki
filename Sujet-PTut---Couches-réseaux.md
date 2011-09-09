@@ -1,6 +1,7 @@
 Projet tut 2011 2012
 
 **Intitulé court du projet :** Développement des couches réseaux pour TacOS
+
 **Intitulé long du projet :** Développement des couches réseaux pour l’OS 32 bits TacOS développé en 2009/2010 par des étudiants en projet tutoré.
 
 **Domaines de compétences concernés par le projet :** C, Réseaux
@@ -12,7 +13,9 @@ Développement des composants nécessaires à un système d'exploitation pour po
 **Ressources nécessaires**
 
 Salles de travail : Informatique
+
 Équipements matériels : PC sous Linux
+
 Logiciels : gcc (disponible), gdb (disponible?)
 
 **Aspects bibliographiques**
@@ -30,5 +33,6 @@ Afin de faciliter le développement, la couche physique sera émulée (utilisati
 La couche réseau devra supporter les principaux protocoles (IP, ICMP, ...). Les étudiants sont libres d'implémenter les protocoles de transport de leur choix (standardisé, imaginé ou original).
 
 **Compétences requises :**
-- Connaissance du C.
-- Bonnes connaissances des protocoles réseaux principaux.
+
+* Connaissance du C.
+* Bonnes connaissances des protocoles réseaux principaux.
