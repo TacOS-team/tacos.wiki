@@ -61,7 +61,7 @@ Alors pour résumer, si vous :
 
 - êtes doté d'assez de patience pour ne pas craquer lorsque plus rien ne marche.
 - êtes aware que "xor eax, eax" c'est mieux que "mov eax, 0".
-- être curieux d'apprendre.
+- êtes curieux d'apprendre.
 - cherchez juste un prétexte pour manger de la nourriture mexicaine.
 
 Alors bienvenue au club et n'attendez plus pour vous jeter sur ce projet !
