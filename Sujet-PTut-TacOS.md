@@ -26,6 +26,7 @@ Aspects bibliographiques
 **Description détaillée du projet**
 
 TacOS est un système d'exploitation pour architecture Intel x86. Voici ce qui est actuellement plus ou moins en place :
+
 - Interruptions / Exceptions / Appels systèmes
 - Ordonnancement générique
 - Pagination et allocation dynamique de mémoire
