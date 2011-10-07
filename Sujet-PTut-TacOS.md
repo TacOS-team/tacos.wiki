@@ -43,11 +43,13 @@ Plusieurs axes d'amélioration sont possibles en plus d'un travail de stabilisat
 
 - Ordonnancement : Développer de nouveaux ordonnanceurs. Fournir aussi des outils pour tester les performances de ces algorithmes. Cela s'accompagnerait aussi par l'écriture de quelques ordonnanceurs classiques.
 - Amélioration des IPC et développement de nouvelles.
+- Amélioration du système de drivers.
 - Modification de l'OS pour tendre vers une architecture plus proche des micro-kernel.
 - Développement d'un tout nouveau système de fichier innovant (ou pas).
 - Affichage graphique et développement des fonctions pour dessiner facilement. Et pourquoi pas faire un vrai gestionnaire de fenêtre.
 - Portage de l'OS sur une autre architecture processeur.
 - Gestion USB.
+- Réécriture totale de certaines parties de l'OS si cela est justifié/intéressant.
 
 Cette liste n'est pas exhaustive, il est envisageable de travailler sur d'autres parties auxquelles nous n'avons pas pensé si cela semble réalisable et apporte quelque chose d'intéressant pour TacOS.
 
