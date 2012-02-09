@@ -22,11 +22,19 @@ Quelques explication sur certains aspects de TacOS, à compléter:
 
 [[Appels système]]
 
+[[Changement de Contexte]]
+
+[[Ordonnancement]]
+
 [[Processus]]
 
 [[Terminaux]]
 
 [[Modules]]
+
+**IPC**
+
+[[Sémaphores]]
 
 **Mémoire**
 
