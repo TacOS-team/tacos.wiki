@@ -14,7 +14,7 @@ Quelques explication sur certains aspects de TacOS, à compléter:
 
 ###Utilisation
 
-[[Outils / Dépendances]]
+[[Outils]]
 
 [[Makefile]]
 
