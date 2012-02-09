@@ -12,14 +12,47 @@ TacOS est un système d'exploitation conçu pour architecture Intel x86. Ce proj
 
 Quelques explication sur certains aspects de TacOS, à compléter:
 
-###Fonctionnalités kernel
+###Utilisation
 
-[[Modules]]
+[[Outils / Dépendances]]
+
+[[Makefile]]
+
+###Fonctionnalités kernel
 
 [[Appels système]]
 
-[[Processus]] (TODO)
+[[Processus]]
+
+[[Terminaux]]
+
+[[Modules]]
+
+**Mémoire**
+
+[[Pagination]]
+
+[[Malloc]]
+
+**FS**
 
 [[Virtual-File-System]]
+
+[[FAT]]
+
+[[EXT2]]
+
+[[DevFS]]
+
+[[ProcFS]]
  
 ###Drivers
+
+[[Drivers]]
+
+[[Disquette]]
+
+[[Clavier]]
+
+[[Souris]]
+
