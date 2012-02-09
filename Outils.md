@@ -1,5 +1,12 @@
 ## Émulateur x86
-Le développement se fait principalement à l'aide de **QEMU**, mais il est possible d'utiliser Bochs ou VirtualBox également.
+A ce stade du développement, il est impératif d'utiliser un émulateur ou une machine virtuelle pour développer sur TacOS.
+Plusieurs solutions se présentent:
+
+* **QEMU**: Solution favorite, pour la simplicité de sa configuration et sont utilisation avec gdb
+
+* **Bochs**: Moins agréable à utiliser que QEMU et présentant plus de bugs. Un avantage est notable: En cas d'exception, Bochs peut afficher des informations sur l'origine de l'exception. Celà est particulièrement intéressant dans le cas où l'exception mène à une double fault ou une triple fault.
+
+* On peut également utiliser des machines virtuelles telles que **VirtualBox** ou **VmWare**. Ces solutions ne sont pas du tout adaptées au développement. Cependant, ce sont les option qui sont les plus proches de la réalité, et leur utilisation pourrait donc être une étape pour préparer le déploiement de TacOS sur un vrai PC.
 
 ## Compilateur
 Actuellement, TacOS ne compile qu'avec **gcc**. Normalement gcc 4.3, 4.4, 4.5 et 4.6 doivent permettre de générer un binaire fonctionnel (à vérifier). Il est aussi possible de compiler avec clang mais actuellement le binaire généré ne veut pas booter (Ticket #28).
