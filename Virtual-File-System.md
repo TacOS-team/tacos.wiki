@@ -27,3 +27,5 @@ Si on essaye de lire le contenu du dossier "/", alors le VFS retourne la liste d
 
 Si on veut que l'OS puisse monter un nouveau type de FS, on doit simplement créer une nouvelle structure file_system_t et l'enregistrer avec vfs_register_fs.
 Et pour monter un disque, on utilise la fonction mount avec pour argument le device, le nom du point de montage et le type de FS.
+
+TODO: Décrire la structure et les différentes fonctions à fournir par un FS
