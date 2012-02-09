@@ -32,6 +32,8 @@ Quelques explication sur certains aspects de TacOS, à compléter:
 
 [[Modules]]
 
+[[Open File Descriptors]]
+
 **IPC**
 
 [[Sémaphores]]
