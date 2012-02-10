@@ -21,7 +21,4 @@ Une fois la pagination activée, il n'est plus possible de manipuler des adresse
 Une fois la mémoire mappée, nous donnons au répertoire des pages une adresse particulière afin d'y accéder et pouvoir modifier les tables de pages facilement. L'idée est la suivante : nous avons choisi une entrée du répertoire (arbitrairement la dernière) et nous l'avons fait pointer vers l'adresse du répertoire de page. Ainsi l'adresse virtuelle 0xFFFFF00 est l'adresse du répertoire et 0xFFC + 1024 * index_page_table est l'adresse d'une table de page.
 
 
-*Nous n'avons pas eu le temps de finir la mise en place de la pagination. Il nous reste seulement une dernière étape qui consiste à créer un répertoire de page par processus et recharger le répertoire de page du processus à chaque changement de contexte. Actuellement, tous les processus partagent le même répertoire ce qui réduit la sécurité du système (possibilité pour un processus de taper dans la mémoire d'un autre).* __~~~ outdated__
-
-
 Pour la suite, il est important de garder à l'esprit que c'est la MMU qui se charge de la traduction d'adresse. Ainsi, des zones mémoires peuvent être contigües dans la mémoire virtuelle alors que dans la mémoire physique il en est tout autrement.
