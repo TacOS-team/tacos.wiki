@@ -28,4 +28,22 @@ Si on essaye de lire le contenu du dossier "/", alors le VFS retourne la liste d
 Si on veut que l'OS puisse monter un nouveau type de FS, on doit simplement créer une nouvelle structure file_system_t et l'enregistrer avec vfs_register_fs.
 Et pour monter un disque, on utilise la fonction mount avec pour argument le device, le nom du point de montage et le type de FS.
 
-TODO: Décrire la structure et les différentes fonctions à fournir par un FS
+La structure file_system_t contient juste le nom du FS, un pointeur vers la fonction mount et un pointeur vers la fonction umount.
+
+## Fonctions d'un FS
+
+Lors du mount d'un FS, le FS alloue une structure de type fs_instance_t qui contient :
+
+* device : de type open_file_descriptor, c'est le périphérique de type block utilisé pour les lectures/écritures.
+* open : pointeur vers la fonction d'ouverture de fichier.
+* mkdir : pointeur vers la fonction de création de dossier.
+* mknod : pointeur vers la fonction de création de noeud (fichier régulier ou spécial).
+* stat : pointeur vers la fonction qui retourne le status d'un noeud.
+* unlink : pointeur vers la fonction qui supprime un noeud.
+* truncate : pointeur vers la fonction qui change la taille d'un fichier.
+
+Pour toutes ses fonctions, le premier argument est un pointeur vers la structure fs_instance_t. Les fonctions read, write, etc, sont affectés lors du open, dans l'open file descriptor ([[Open File Descriptors]]).
+
+## Voir aussi
+
+[[Open File Descriptors]]
