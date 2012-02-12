@@ -28,14 +28,14 @@ Pour créer un driver tty, il faut :
 
 La configuration d'un terminal se fait à l'aide de la structure termios :
 
-struct termios {
-	tcflag_t c_iflag; /**< Input modes. */
-	tcflag_t c_oflag; /**< Output modes. */
-	tcflag_t c_cflag; /**< Control modes. */
-	tcflag_t c_lflag; /**< Local modes. */
-	cc_t c_cc[NCCS];  /**< Control chars. */
-	speed_t c_ispeed; /**< Speed (serial). */
-};
+    struct termios {
+    	tcflag_t c_iflag; /**< Input modes. */
+    	tcflag_t c_oflag; /**< Output modes. */
+    	tcflag_t c_cflag; /**< Control modes. */
+    	tcflag_t c_lflag; /**< Local modes. */
+    	cc_t c_cc[NCCS];  /**< Control chars. */
+    	speed_t c_ispeed; /**< Speed (serial). */
+    };
 
 * c_iflag : Mode d'entrée, par exemple prise en compte des retours lignes ou non, de les convertir, etc.
 * c_oflag : Mode en sortie, similaire à c_iflag mais vers la sortie.
