@@ -21,4 +21,6 @@ La configuration de l'I8254 se fait à travers le port 0x40 pour positionner le 
 
 # Events
 
-TODO.
+Le fonctionnement repose sur l'utilisation d'un tas, celui-ci stocke les différents évènements planifiés. A chaque tick d'horloge il suffit alors de vérifier s'il y a un évènement à déclencher et le déclencher le cas échéant.
+La gestion des ticks s'exécutant en ring 0, le code à exécuter doit pour des mesures de sécurité être du code kernel, il est donc proscrit de permettre à une application en user space de planifier directement l'appel d'une de ses fonctions, la planification d'événements se doit donc d'être utilisée par le kernel ou utilisée indirectement au travers des appels systèmes.
+Une autre exigence à prendre en compte est la rapidité d'exécution du handler, en effet, celui-ci s'exécute dans le cadre d'une interruption d'horloge.
