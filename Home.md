@@ -83,7 +83,7 @@ Quelques explication sur certains aspects de TacOS, à compléter:
 
 ## Anciens documents
 
-Rapport recherche biblio avant-projet: http://www.etud.insa-toulouse.fr/~projet_tut_OS/rapport.pdf
-Rapport projet tutoré: http://www.etud.insa-toulouse.fr/~projet_tut_OS/rapport_ptut.pdf
-Wiki utilisé lors de nos premières recherches: http://www.etud.insa-toulouse.fr/~projet_tut_OS/
+* Rapport recherche biblio avant-projet: http://www.etud.insa-toulouse.fr/~projet_tut_OS/rapport.pdf
+* Rapport projet tutoré: http://www.etud.insa-toulouse.fr/~projet_tut_OS/rapport_ptut.pdf
+* Wiki utilisé lors de nos premières recherches: http://www.etud.insa-toulouse.fr/~projet_tut_OS/
 
