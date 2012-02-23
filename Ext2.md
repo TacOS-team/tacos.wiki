@@ -1,4 +1,4 @@
-# Structure
+# Ext2
 
 Le disque est fragmenté en blocks et ces blocks sont regroupés sous la forme de groupes de blocks. Au début du premier groupe de blocks, soit à l'offset 1024 octets, on trouve le superblock qui regroupe les informations qui décrivent le FS. Ce superblock peut se retrouver en backup au début d'autres groupes de blocks.
 
