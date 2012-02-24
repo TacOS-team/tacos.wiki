@@ -1,5 +1,7 @@
 La pagination consiste à découper la mémoire en pages de taille fixe et les placer dans des cadres de page. Puisque nous travaillons sur une architecture 32 bits, l'espace d'adressage est limité à 4 Gio.
 
+[[pagination.png]]
+
 La première étape consiste à découper la mémoire physique en cadres de page de taille 4 Kio. Nous avons eu le choix entre une taille de 4 Kio, 2 Mio et 4 Mio mais nous avons préféré utiliser la taille la plus fine pour augmenter la granularité.
 
 Afin de découper la mémoire physique et d'obtenir une liste de cadres utilisés et libres, nous avons simplement fait une boucle qui itérait sur l'ensemble de la RAM et qui tous les 4 Kio vérifiait si le cadre courant est réservé ou non. Typiquement, les cadres réservés sont ceux de la mémoire BIOS et du noyau.
