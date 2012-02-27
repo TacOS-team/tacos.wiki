@@ -12,7 +12,9 @@ tout en sauvegardant l'état d'exécution du processus courant. Il doit permett
 
 * Solution Hardware proposée par Intel
 
-(todo)
+Les architectures x86 disposent d'une solution permettant d'effectuer des changements de contexte de manière hardware (comprendre ici que c'est le processeur qui s'occupe lui même de la sauvegarde et de la restauration des états moyennant quelques instructions). Ce mécanisme s'appuis sur l'utilisation d'une structure appelée la "TSS". Pour chacun des processus, il faut fournir une TSS qui contiendra l'état du processus et servira à sa restauration. 
+
+Dans la pratique, cette méthode a pour impact de limiter physiquement le nombre maximum de processus exécutables, et s'avère laborieuse à mettre en place.
 
 * Solution logicielle
 
@@ -26,3 +28,6 @@ tout en sauvegardant l'état d'exécution du processus courant. Il doit permett
 ## Changement de contexte dans TacOS
 
 (TODO)
+
+## Références:
+[Page wikipedia sur la TSS (anglais)](http://en.wikipedia.org/wiki/Task_State_Segment)
