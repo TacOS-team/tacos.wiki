@@ -35,8 +35,6 @@ L'ordonnanceur étant appelé sous forme d'interruption, il suffira d'accéder �
 
 ### Restauration du contexte
 
-## Changement de contexte dans TacOS
-
 (TODO)
 
 ## Références:
