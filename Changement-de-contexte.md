@@ -14,12 +14,13 @@ tout en sauvegardant l'état d'exécution du processus courant. Il doit permett
 
 Les architectures x86 disposent d'une solution permettant d'effectuer des changements de contexte de manière hardware (comprendre ici que c'est le processeur qui s'occupe lui même de la sauvegarde et de la restauration des états moyennant quelques instructions). Ce mécanisme s'appuis sur l'utilisation d'une structure appelée la "TSS". Pour chacun des processus, il faut fournir une TSS qui contiendra l'état du processus et servira à sa restauration. 
 
-Dans la pratique, cette méthode a pour impact de limiter physiquement le nombre maximum de processus exécutables, et s'avère laborieuse à mettre en place.
+Dans la pratique, cette méthode a pour impact de limiter physiquement le nombre maximum de processus exécutables, et s'avère laborieuse à mettre en place. En outre, cette solution est évidemment difficilement portable, car d'autre architectures ne disposent pas forcement de ce mécanisme.
 
 * Solution logicielle
 
-(todo)
+Cette solution est celle qui a été adopté la majorité des systèmes d'exploitation modernes. Il s'agit ici de sauvegarder et restaurer l'état d'exécution des processus de manière logicielle, et d'utiliser l'instruction IRET pour procéder au changement de privilège. Cette solution implique toujours l'utilisation de la TSS, mais une seule TSS par processeur est désormais nécessaire.
 
+C'est la solution que nous avons choisi, et que nous allons expliquer par la suite.
 
 ## Explication de l'instruction IRET
 
