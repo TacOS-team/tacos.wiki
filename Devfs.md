@@ -21,3 +21,5 @@ On se sert également communément des character devices pour tous les drivers q
 ### Block Device
 Les block devices regroupent tous les périphériques qui supportent l'accès aléatoire aux données. On les appelle ainsi car par opposition aux character devices, il ne s'agit pas ici de lire caractère par caractère, mais bloc par bloc.
 Ce type de device convient particulièrement aux supports de stockage (Disquette, IDE, ...)
+
+## Enregistrement d'un driver
