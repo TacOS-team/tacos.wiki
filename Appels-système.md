@@ -2,16 +2,16 @@
 
 ##Définition
 
-Les *appels système* sont le seul moyen de communication entre le kernel space et l'user space. Il s'agit de fonctions bien spécifiques que l'ont peut appeler et qui accordent le temps de leur exécution l'accès aux privilèges kernel.
-Il faut noter tout de même que les mécanisme utilisés pour exécuter ces appels sont *lent*, et que leur utilisation est contrainte par le nombre limité de paramètres que l'on peut passer à ces fonction. Celà étant dit, cette contrainte est souvent contournée en passant en paramètre un pointeur vers une structure comprenant autant de paramètres que nécessaire.
+Les *appels système* sont le seul moyen de communication entre le kernel space et l'user space. Il s'agit de fonctions bien spécifiques que l'on peut appeler et qui accordent le temps de leur exécution l'accès aux privilèges kernel.
+Il faut noter tout de même que les mécanismes utilisés pour exécuter ces appels sont *lent*, et que leur utilisation est contrainte par le nombre limité de paramètres que l'on peut passer à ces fonction. Cela étant dit, cette contrainte est souvent contournée en passant en paramètre un pointeur vers une structure comprenant autant de paramètres que nécessaire.
 
 ##Les appels système dans TacOS
 
 ###Fonctionnement
 
-C'est du coté du kernel que le les appels systèmes sont gérés. Pour chaque fonction que l'on veut rendre disponible sous forme d'appel système, on associe un identifiant dans une table du kernel. En plus de cela, le kernel dispose d'une fonction `syscall_entry` qui est en fait un handler d'interruption. Cette fonction a pour but de récupérer les valeurs de `eax`, `ebx`, `ecx` et `edx`, puis d'appeler la fonction d'appel système dont l'identifiant est `eax` en lui passant `ebx`, `ecx` et `edx` en paramètres.
+C'est du coté du kernel que les appels systèmes sont gérés. Pour chaque fonction que l'on veut rendre disponible sous forme d'appel système, on associe un identifiant dans une table du kernel. En plus de cela, le kernel dispose d'une fonction `syscall_entry` qui est en fait un handler d'interruption. Cette fonction a pour but de récupérer les valeurs de `eax`, `ebx`, `ecx` et `edx`, puis d'appeler la fonction d'appel système dont l'identifiant est `eax` en lui passant `ebx`, `ecx` et `edx` en paramètres.
 
-Du coté utilisateur, il suffit donc de déclancher l'interruption logiciel correspondant à `syscall_entry` en ayant préalablement mis les bonnes valeurs dans `eax`, `ebx`, `ecx` et `edx`.
+Du coté utilisateur, il suffit donc de déclencher l'interruption logiciel correspondant à `syscall_entry` en ayant préalablement mis les bonnes valeurs dans `eax`, `ebx`, `ecx` et `edx`.
 
 ###Utilisation d'un appel système
 
@@ -36,11 +36,11 @@ Par exemple, l'appel système sys_write est réalisé de la manière suivante:
 
 ###Création d'un appel système
 
-La création d'un nouvel appel système implique deux étapes:
+La création d'un nouvel appel système implique deux étapes :
 
-* **Créaction de la fonction**
+* **Création de la fonction**
 
-Par convention, les fonctions correspondant à des appels système s'appelent sys_*. De plus, pour simplifier la définition de telles fonction, il convient d'utiliser les macro suivantes:
+Par convention, les fonctions correspondant à des appels système s'appellent sys_*. De plus, pour simplifier la définition de telles fonctions, il convient d'utiliser les macro suivantes :
 
 `SYSCALL_HANDLER0(name)`
 
@@ -70,9 +70,9 @@ Il faut à présent préciser au noyau que cette fonction est un handler d'appel
 int syscall_set_handler(uint32_t syscall_id, syscall_handler_t handler);
 `
 
-D'autre part, on trouve dans syscall.h la définition de tous les identifiant d'appel système déja créés. Par défaut, ce sont les identifiant définis dans ce fichier qui servent de référence, et il est donc conseillé de les utiliser partout plutôt que de mettre directement les valeurs.
+D'autre part, on trouve dans syscall.h la définition de tous les identifiants d'appel système déja créés. Par défaut, ce sont les identifiant définis dans ce fichier qui servent de référence, et il est donc conseillé de les utiliser partout plutôt que de mettre directement les valeurs.
 
 
 ###Améliorations possibles
 
-Comment expliqué plus haut, le mécanisme d'interruption utilisé pour réaliser les appels système est relativement lent. Il existe une alternative sur architecture x86: SYSENTER/SYSEXIT. Ce sont deux instructions qui permettent de réaliser la même opération mais de manière plus efficace. Il pourrait être intéressant de l'implémenter, tout en gardant si possible le mécanisme d'interruption dans le cas où le processeur ne soit pas compatible.
+Comme expliqué plus haut, le mécanisme d'interruption utilisé pour réaliser les appels système est relativement lent. Il existe une alternative sur architecture x86: SYSENTER/SYSEXIT. Ce sont deux instructions qui permettent de réaliser la même opération mais de manière plus efficace. Il pourrait être intéressant de l'implémenter, tout en gardant si possible le mécanisme d'interruption dans le cas où le processeur ne soit pas compatible.
