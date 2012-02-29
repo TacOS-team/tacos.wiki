@@ -1,4 +1,4 @@
-# Généralités
+## Généralités
 
 Un terminal virtuel est un émulateur de terminal. C'est ce qui fait le lien entre les périphériques d'entrée (clavier, série, ...) et les périphériques de sortie (écran, série, ...).
 
@@ -12,11 +12,11 @@ Les principales fonctionnalités sont :
 
 Les terminaux sous TacOS sont inspirés de ceux de Linux (en plus simple), donc pour en apprendre d'avantage, le mieux c'est de lire http://lwn.net/images/pdf/LDD3/ch18.pdf
 
-# Les terminaux dans TacOS
+## Les terminaux dans TacOS
 
 Le couple (clavier, console) et la liaison série sont des exemples de drivers de type tty. Lors de l'arrivée d'une donnée (ex: l'appui d'une touche), la donnée est envoyée dans un buffer du tty via la fonction tty_insert_flip_char (le nom peut porter à confusion, il n'y a pas de flip buffer dans TacOS contrairement à Linux). Et lors d'une écriture sur le terminal, les données sont envoyées directement à la fonction write ou put_char du driver.
 
-## Driver TTY
+### Driver TTY
 
 Pour créer un driver tty, il faut :
 
@@ -24,7 +24,7 @@ Pour créer un driver tty, il faut :
 * Configurer tout ce qu'il faut, en particulier le write, pas besoin de read car le driver doit faire un appel à tty_insert_flip_char.
 * Terminer par un tty_register_driver.
 
-## Configuration
+### Configuration
 
 La configuration d'un terminal se fait à l'aide de la structure termios :
 
