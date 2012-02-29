@@ -1,3 +1,4 @@
+# Terminaux
 ## Généralités
 
 Un terminal virtuel est un émulateur de terminal. C'est ce qui fait le lien entre les périphériques d'entrée (clavier, série, ...) et les périphériques de sortie (écran, série, ...).
