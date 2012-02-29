@@ -5,24 +5,37 @@ Le changement de contexte est un point critique dans le fonctionnement d'un syst
 ### Description
 
 Le changement de contexte est un mecanisme clé dans l'execution et l'ordonnancement des tâches. Il permet d'une
-part, à partir de l'état d'exécution d'un processus (c'est à dire des valeurs de ses registres), rétablir son execution,
-tout en sauvegardant l'état d'exécution du processus courant. Il doit permettre également de changer le niveau de privileges. En effet, l'ordonnanceur étant exécuté avec les privilèges du noyau (ring 0), le changement de contexte doit permettre aussi de repasser en privilege utilisateur (ring 3) que de rester en mode kernel si le processus à rétablir a été arrêté pendant un appel système.
+part, à partir de l'état d'exécution d'un processus (c'est à dire des valeurs de ses registres), restaurer son execution,
+tout en sauvegardant l'état d'exécution du processus courant. C'est entre ces deux étapes (sauvegarde, et restauration), qu l'on effectue l'ordonnancement. 
+
+Il doit permettre également de changer le niveau de privileges. En effet, l'ordonnanceur étant exécuté avec les privilèges du noyau (ring 0), le changement de contexte doit permettre aussi de repasser en privilege utilisateur (ring 3) que de rester en mode kernel si le processus à rétablir a été arrêté pendant un appel système.
 
 ### Solutions possibles
 
 * Solution Hardware proposée par Intel
 
-(todo)
+Les architectures x86 disposent d'une solution permettant d'effectuer des changements de contexte de manière hardware (comprendre ici que c'est le processeur qui s'occupe lui même de la sauvegarde et de la restauration des états moyennant quelques instructions). Ce mécanisme s'appuis sur l'utilisation d'une structure appelée la "TSS". Pour chacun des processus, il faut fournir une TSS qui contiendra l'état du processus et servira à sa restauration. 
+
+Dans la pratique, cette méthode a pour impact de limiter physiquement le nombre maximum de processus exécutables, et s'avère laborieuse à mettre en place. En outre, cette solution est évidemment difficilement portable, car d'autre architectures ne disposent pas forcement de ce mécanisme.
 
 * Solution logicielle
 
-(todo)
+Cette solution est celle qui a été adopté la majorité des systèmes d'exploitation modernes. Il s'agit ici de sauvegarder et restaurer l'état d'exécution des processus de manière logicielle, et d'utiliser l'instruction IRET pour procéder au changement de privilège. Cette solution implique toujours l'utilisation de la TSS, mais une seule TSS par processeur est désormais nécessaire.
 
+C'est la solution que nous avons choisi, et que nous allons expliquer par la suite.
 
-## Explication de l'instruction IRET
+## Explication du changement de contexte logiciel
+
+Le principe du changement de contexte logiciel est de détourner fonctionnement des interruptions afin récupérer les informations à sauvegarder, et de modifier la suite de l'exécution.
+
+### Sauvegarde du contexte
+
+Lors d'une interruption logicielle, plusieurs registres sont empilés par l'interruption elle même, et le reste est empilé par le wrapper d'interruption. On se retrouve donc avec une pile qui ressemble à cela: (insérer schéma)
+L'ordonnanceur étant appelé sous forme d'interruption, il suffira d'accéder à ces données empilées pour sauvegarder l'état du processus qui a été interrompu par l'ordonnanceur.
+
+### Restauration du contexte
 
 (TODO)
 
-## Changement de contexte dans TacOS
-
-(TODO)
+## Références:
+[Page wikipedia sur la TSS (anglais)](http://en.wikipedia.org/wiki/Task_State_Segment)

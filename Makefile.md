@@ -1,5 +1,3 @@
-_(Cette page mérite d'être étoffée)_
-
 ## Commandes principales
 
 * **make :** Compilation du projet.
@@ -14,3 +12,9 @@ _(Cette page mérite d'être étoffée)_
 
 ## À savoir
 Toujours taper les commandes make depuis la racine du projet. Ce Makefile va alors faire des appels récursifs aux autres Makefiles pour compiler l'ensemble du projet.
+
+En cas de comportement étrange, toujours essayer de faire un make clean, on sait jamais.
+
+Pour avoir les messages d'erreurs en couleur, il suffit d'installer colorgcc.
+
+make WERROR=1 permet d'arrêter la compilation au moindre warning.

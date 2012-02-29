@@ -1,0 +1,1 @@
+Dans TacOS, la gestion des drivers est déléguée au [[DevFS]]
