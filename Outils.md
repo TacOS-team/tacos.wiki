@@ -8,6 +8,8 @@ Plusieurs solutions se présentent:
 
 * On peut également utiliser des machines virtuelles telles que **VirtualBox** ou **VmWare**. Ces solutions ne sont pas du tout adaptées au développement. Cependant, ce sont les options qui sont les plus proches de la réalité, et leur utilisation pourrait donc être une étape pour préparer le déploiement de TacOS sur un vrai PC.
 
+Dans tous les cas, il est également nécessaire d'avoir les outils **e2tools** et **mtools** pour fabriquer les images disques.
+
 ## Compilateur
 Actuellement, TacOS ne compile qu'avec **gcc**. Normalement gcc 4.3, 4.4, 4.5 et 4.6 doivent permettre de générer un binaire fonctionnel (à vérifier). Il est aussi possible de compiler avec clang mais actuellement le binaire généré ne veut pas booter (Ticket #28).
 
