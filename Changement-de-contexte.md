@@ -30,12 +30,15 @@ Le principe du changement de contexte logiciel est de détourner fonctionnement 
 
 ### Sauvegarde du contexte
 
-Lors d'une interruption logicielle, plusieurs registres sont empilés par l'interruption elle même, et le reste est empilé par le wrapper d'interruption. On se retrouve donc avec une pile qui ressemble à cela: (insérer schéma)
-L'ordonnanceur étant appelé sous forme d'interruption, il suffira d'accéder à ces données empilées pour sauvegarder l'état du processus qui a été interrompu par l'ordonnanceur.
+Lors d'une interruption, plusieurs registres sont empilés par l'interruption elle même, et le reste est empilé par le wrapper d'interruption. On se retrouve donc avec une pile qui ressemble à cela: (insérer schéma)
+
+Il est alors possible d'obtenir la « interruption frame » qui correspond aux registres empilés. Cette frame va notamment permettre de sauvegarder dans la structure du processus l'état des différents registres.
+
+L'ordonnanceur sera ainsi être appelé depuis une interruption (ou une interruption simulée en empilant les registres manuellement).
 
 ### Restauration du contexte
 
-(TODO)
+Les registres pushés par l'interruption sont popés puis les registres sauvegardés dans la structure de processus du nouveau processus sont pushés à la place. Une fois ceci réalisé, il suffit de revenir de l'interruption avec un `iret`, après avoir repopé tous les registres empilés.
 
 ## Références:
 [Page wikipedia sur la TSS (anglais)](http://en.wikipedia.org/wiki/Task_State_Segment)
