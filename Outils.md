@@ -11,7 +11,7 @@ Plusieurs solutions se présentent:
 Dans tous les cas, il est également nécessaire d'avoir les outils **e2tools** et **mtools** pour fabriquer les images disques.
 
 ## Compilateur
-Actuellement, TacOS ne compile qu'avec **gcc**. Normalement gcc 4.3, 4.4, 4.5 et 4.6 doivent permettre de générer un binaire fonctionnel (à vérifier). Il est aussi possible de compiler avec clang mais actuellement le binaire généré ne veut pas booter (Ticket #28).
+TacOS peut être compilé avec gcc (défaut) ou avec clang (option USECLANG=1).
 
 ## Debuggage
 Facultatif.
